@@ -1,0 +1,21 @@
+@use "functions" as *;
+
+$spacings: (
+  xs: 8px,
+  sm: 12px,
+  md: 16px,
+  lg: 24px,
+  xl: 32px
+);
+
+@each $name, $space in $spacings {
+  .u-mt-#{$name} {
+    margin-top: rem($space);
+  }
+  .u-mb-#{$name} {
+    margin-bottom: rem($space);
+  }
+  .u-p-#{$name} {
+    padding: rem($space);
+  }
+}

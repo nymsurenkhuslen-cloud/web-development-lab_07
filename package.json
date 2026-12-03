@@ -1,0 +1,16 @@
+{
+  "name": "lab7-scss",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sass:watch": "sass src/scss/main.scss dist/style.css --watch",
+    "sass:build": "sass src/scss/main.scss dist/style.css --style=compressed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}
