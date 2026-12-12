@@ -1,80 +1,37 @@
-@use "sass:map";
 @use "tokens" as *;
 @use "functions" as *;
 @use "mixins" as *;
 
-.page-wrapper {
+.page-wrap {
   min-height: 100vh;
-  @include flex-center(column, 0, flex-start, stretch);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.container {
+  max-width: rem(1120);
+  margin: 0 auto;
+  padding: 0 rem(16);
 }
 
 .site-header {
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: rem(14px) rem(20px);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: rem(14) 0;
 
   &__inner {
-    max-width: map.get($breakpoints, lg);
-    margin: 0 auto;
-    @include flex-center(row, rem(14px), space-between, center);
-    flex-wrap: wrap;
-  }
+    @include flex-center(row, rem(16), space-between, center);
 
-  &__actions {
-    @include flex-center(row, rem(16px), flex-end, center);
-    flex-wrap: wrap;
-  }
-}
-
-.nav {
-  @include flex-center(row, rem(12px), flex-start, center);
-
-  &__link {
-    color: var(--text);
-    text-decoration: none;
-    padding: rem(6px) rem(10px);
-    border-radius: var(--radius-sm);
-    font-weight: bold;
-    font-size: rem(14px);
-    transition: background-color 0.2s ease, color 0.2s ease;
-
-    &:hover,
-    &:focus-visible {
-      background-color: var(--surface-alt);
-      color: var(--accent);
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    @include respond(sm) {
+      @include flex-center(column, rem(12), center, center);
     }
   }
 }
 
-.container {
-  max-width: map.get($breakpoints, lg);
-  width: 100%;
-  margin: 0 auto;
-  padding: rem(28px) rem(20px);
-  flex: 1;
+.main-content {
+  padding: rem(24) rem(16) rem(48);
 }
 
-.site-footer {
-  background-color: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: rem(16px) rem(20px);
-
-  &__inner {
-    max-width: map.get($breakpoints, "lg");
-    margin: 0 auto;
-    @include flex-center(row, rem(10px), space-between, center);
-    flex-wrap: wrap;
-    font-size: rem(14px);
-  }
-
-  &__link {
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: bold;
-  }
+.section {
+  margin-top: rem(32);
 }

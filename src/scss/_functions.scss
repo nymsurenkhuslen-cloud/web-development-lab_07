@@ -1,18 +1,17 @@
 @use "sass:math";
-@use "sass:color";
 
 @function rem($px, $base: 16) {
   @return math.div($px, $base) * 1rem;
 }
 
-@function contrast($bg-color, $light: #ffffff, $dark: #0f172a) {
-  $r: color.channel($bg-color, "red", $space: rgb);
-  $g: color.channel($bg-color, "green", $space: rgb);
-  $b: color.channel($bg-color, "blue", $space: rgb);
-  $yiq: math.div((($r * 299) + ($g * 587) + ($b * 114)), 1000);
-  @if $yiq >= 128 {
+@function contrast($bg-hex, $light: #ffffff, $dark: #111827) {
+  $red: math.div(red($bg-hex), 255) * 0.2126;
+  $green: math.div(green($bg-hex), 255) * 0.7152;
+  $blue: math.div(blue($bg-hex), 255) * 0.0722;
+  $luminance: $red + $green + $blue;
+
+  @if $luminance > 0.5 {
     @return $dark;
-  } @else {
-    @return $light;
   }
+  @return $light;
 }

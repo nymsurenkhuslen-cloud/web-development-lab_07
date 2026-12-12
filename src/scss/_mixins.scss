@@ -1,23 +1,20 @@
-@use "sass:map";
 @use "tokens" as *;
+@use "sass:map";
+
+@mixin respond($breakpoint) {
+  $width: map.get($breakpoints, $breakpoint);
+
+  @if $width {
+    @media (max-width: $width) {
+      @content;
+    }
+  }
+}
 
 @mixin flex-center($direction: row, $gap: 0, $justify: center, $align: center) {
   display: flex;
   flex-direction: $direction;
+  gap: $gap;
   justify-content: $justify;
   align-items: $align;
-
-  @if $gap != 0 {
-    gap: $gap;
-  }
-}
-
-@mixin respond($key) {
-  $val: map.get($breakpoints, $key);
-
-  @if $val != null {
-    @media (max-width: $val) {
-      @content;
-    }
-  }
 }
