@@ -1,0 +1,11 @@
+[33mcommit 6e8340300829edb638f8b1561a790127bdf800c7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: unknown <nymsurenkhuslen@gmail.com>
+Date:   Thu Dec 3 17:42:30 2026 +0800
+
+    Lab 7: Save HTML/gitignore and build dist/style.css
+
+[33mcommit 4af649975dae782f170104c2ea2a908c38f86614[m
+Author: unknown <nymsurenkhuslen@gmail.com>
+Date:   Thu Dec 3 17:13:08 2026 +0800
+
+    Lab 7: Update title to Lab 7 and build CSS
